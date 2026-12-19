@@ -13,6 +13,7 @@ Before running the project, install these apps:
 - **Ollama** — [ollama.com/download](https://ollama.com/download)
 - **FFmpeg** — required by Whisper for audio processing
 - **Git** — [git-scm.com](https://git-scm.com)
+  
 | App / Tool | Why LINGUAVA Needs It | Ubuntu | Windows |
 | :--- | :--- | :--- | :--- |
 | **Python 3.10+** | Runs Streamlit, Whisper, and Ollama scripts | Usually pre-installed (`python3-venv`) | Download from [python.org](https://www.python.org/downloads/) *(check "Add python.exe to PATH")* |
