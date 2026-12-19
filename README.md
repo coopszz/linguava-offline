@@ -1,9 +1,30 @@
-# LINGUAVA — Offline Multilingual Voice Assistant
+## About LINGUAVA
 
-An offline-first local AI voice assistant built with **Python**, **Streamlit**, **Ollama (`gemma3:1b`)**, and **OpenAI Whisper**.  
-Features dual interfaces (**Modern Mode** with voice wave animations and **Simple Mode** for slower, clearer speech), local chat history (`chat_history.json`), and pre-cached audio fallbacks.
+**LINGUAVA** is an offline-first, privacy-focused multilingual voice assistant built to run entirely on consumer laptops without requiring cloud APIs, subscriptions, or an active internet connection. Designed for reliability and accessibility, it pairs lightweight local AI reasoning with speech recognition and natural voice output inside a clean dual-mode web interface.
 
----
+### Key Features
+- **100% Local & Offline-Ready:** Every voice prompt and AI response stays on your device using **Ollama (`gemma3:1b`)** and **OpenAI Whisper**—zero cloud dependency or API costs.
+- **Dual User Modes:**
+  - **Modern Mode:** Sleek assistant interface with voice-wave animations, quick mic input, automated daily briefings, and multi-language text options.
+  - **Simple Mode:** High-contrast, simplified layout with larger controls and slower, clearer natural speech tailored for accessibility and everyday ease of use.
+- **Voice In, Voice Out + Fallbacks:** Local microphone capture transcribed via Whisper, paired with natural text-to-speech output and pre-cached MP3 audio fallbacks so responses stay smooth even on modest hardware.
+- **Persistent Local History:** Conversations are saved locally in `chat_history.json` for continuity across sessions.
+- **Optional Mobile Bridge:** Can be optionally connected to a local Telegram bot (`@linguva4_bot`) when internet access is available to reach your laptop's Ollama model from a phone.
+
+### How It Works (Architecture)
+1. **Voice Input:** User speaks into the microphone in the Streamlit UI (`app.py`).
+2. **Speech-to-Text (STT):** **OpenAI Whisper** converts spoken audio to text locally.
+3. **Local AI Brain:** The text is sent to **Ollama** (`gemma3:1b` / `linguava-ai:latest`) running on `http://localhost:11434`.
+4. **Text-to-Speech (TTS):** The reply is converted into natural spoken audio (with pre-cached MP3 fallbacks) and displayed in the chat UI.
+5. **Storage:** Message history is stored locally in `chat_history.json`.
+
+### Tech Stack
+- **Frontend / UI:** Python, Streamlit, Custom CSS (`ui_theme.css`)
+- **LLM Engine:** Ollama (`gemma3:1b` / `linguava-ai:latest`)
+- **Speech Recognition:** OpenAI Whisper + FFmpeg
+- **Audio Output:** `gTTS` + pre-cached MP3 audio fallbacks
+- **Data Storage:** Local JSON (`chat_history.json`)
+- **Hardware Target:** Tested on a standard Ubuntu laptop (~6.9 GiB RAM) as well as Windows PCs---
 
 ## 1. Prerequisites (Install First)
 
