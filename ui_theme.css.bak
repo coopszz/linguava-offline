@@ -1,0 +1,141 @@
+
+/* ===== 7-Bar Siri Voice Wave ===== */
+.linguava-wave {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+    height: 28px;
+    margin-top: 6px;
+    margin-left: 56px; /* aligns neatly under the title text next to the 44px orb */
+    margin-bottom: 1rem;
+}
+
+.linguava-wave span {
+    display: inline-block;
+    width: 4px;
+    height: 8px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #60a5fa, #a78bfa 55%, #f472b6);
+    animation: wavePulse 1.2s ease-in-out infinite;
+    box-shadow: 0 0 8px rgba(139, 92, 246, 0.45);
+}
+
+/* Staggered delays & peak heights for an organic Siri wave */
+.linguava-wave span:nth-child(1) { animation-delay: 0.00s; height: 10px; }
+.linguava-wave span:nth-child(2) { animation-delay: 0.12s; height: 18px; }
+.linguava-wave span:nth-child(3) { animation-delay: 0.24s; height: 24px; }
+.linguava-wave span:nth-child(4) { animation-delay: 0.36s; height: 28px; }
+.linguava-wave span:nth-child(5) { animation-delay: 0.24s; height: 22px; }
+.linguava-wave span:nth-child(6) { animation-delay: 0.12s; height: 16px; }
+.linguava-wave span:nth-child(7) { animation-delay: 0.00s; height: 10px; }
+
+@keyframes wavePulse {
+    0%, 100% { transform: scaleY(0.35); opacity: 0.65; }
+    50%      { transform: scaleY(1.0);  opacity: 1; }
+}
+
+/* ===== Fix Invisible Text When Typing in Modern / Dark Mode ===== */
+[data-testid="stChatInput"] textarea,
+[data-testid="stChatInput"] input,
+.stTextInput input,
+.stTextArea textarea,
+.stSelectbox div[data-baseweb="select"] * {
+    color: #f8fafc !important;
+    -webkit-text-fill-color: #f8fafc !important;
+    caret-color: #60a5fa !important;
+}
+
+/* Dark translucent input box background so bright text pops */
+[data-testid="stChatInput"] > div,
+.stTextInput > div > div,
+.stTextArea > div > div {
+    background-color: #1e293b !important;
+    border-color: rgba(148, 163, 184, 0.4) !important;
+}
+
+/* Readable placeholder text */
+[data-testid="stChatInput"] textarea::placeholder,
+.stTextInput input::placeholder,
+.stTextArea textarea::placeholder {
+    color: #94a3b8 !important;
+    -webkit-text-fill-color: #94a3b8 !important;
+    opacity: 1 !important;
+}
+
+/* Keep chat message reply text crisp and bright */
+[data-testid="stChatMessage"] p,
+[data-testid="stChatMessage"] span,
+[data-testid="stChatMessage"] div {
+    color: #f1f5f9 !important;
+}
+
+/* ===== Upgraded Smooth Glowing Siri / Gemini Voice Wave ===== */
+.linguava-wave {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    height: 40px;
+    padding: 6px 14px;
+    margin: 6px 0 1rem 54px;
+    width: fit-content;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+}
+
+.linguava-wave span {
+    display: inline-block;
+    width: 4px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #38bdf8 0%, #818cf8 45%, #e879f9 100%);
+    box-shadow: 0 0 10px rgba(129, 140, 248, 0.7), 0 0 18px rgba(232, 121, 249, 0.35);
+    animation: linguavaWaveSmooth 1.35s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    transform-origin: center;
+}
+
+.linguava-wave span:nth-child(1) { height: 12px; animation-delay: 0.00s; }
+.linguava-wave span:nth-child(2) { height: 22px; animation-delay: 0.11s; }
+.linguava-wave span:nth-child(3) { height: 30px; animation-delay: 0.22s; }
+.linguava-wave span:nth-child(4) { height: 36px; animation-delay: 0.33s; }
+.linguava-wave span:nth-child(5) { height: 28px; animation-delay: 0.22s; }
+.linguava-wave span:nth-child(6) { height: 20px; animation-delay: 0.11s; }
+.linguava-wave span:nth-child(7) { height: 12px; animation-delay: 0.00s; }
+
+@keyframes linguavaWaveSmooth {
+    0%, 100% { transform: scaleY(0.28); opacity: 0.55; }
+    50%      { transform: scaleY(1.0);  opacity: 1; }
+}
+
+/* ===== Big Glowing Mic / Audio Input Button ===== */
+[data-testid="stAudioInput"] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    margin: 1rem auto !important;
+}
+
+[data-testid="stAudioInput"] button {
+    width: 78px !important;
+    height: 78px !important;
+    border-radius: 50% !important;
+    background: linear-gradient(135deg, #38bdf8, #818cf8 55%, #e879f9) !important;
+    border: 2px solid rgba(255, 255, 255, 0.35) !important;
+    box-shadow: 0 0 24px rgba(129, 140, 248, 0.55), 0 8px 28px rgba(0, 0, 0, 0.3) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+[data-testid="stAudioInput"] button:hover {
+    transform: scale(1.08) !important;
+    box-shadow: 0 0 34px rgba(56, 189, 248, 0.8), 0 10px 32px rgba(0, 0, 0, 0.35) !important;
+}
+
+[data-testid="stAudioInput"] button svg {
+    width: 34px !important;
+    height: 34px !important;
+    color: #ffffff !important;
+    fill: #ffffff !important;
+}

@@ -1,0 +1,18 @@
+
+/* Minimal: Resize Mic Button Only */
+[data-testid="stAudioInput"] {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+}
+
+[data-testid="stAudioInput"] button {
+    width: 78px !important;
+    height: 78px !important;
+    border-radius: 50% !important;
+}
+
+[data-testid="stAudioInput"] button svg {
+    width: 34px !important;
+    height: 34px !important;
+}

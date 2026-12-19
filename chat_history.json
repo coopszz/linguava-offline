@@ -1,0 +1,18 @@
+[
+  {
+    "role": "user",
+    "content": "hello"
+  },
+  {
+    "role": "assistant",
+    "content": "Hello there!  I’m here to assist you."
+  },
+  {
+    "role": "user",
+    "content": "what is a car"
+  },
+  {
+    "role": "assistant",
+    "content": "It's a machine that moves on wheels, powered by fuel or electricity. It carries people and cargo."
+  }
+]
